@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from './AuthContext';
+import { useAuth } from './useAuth';
 import api from '../../api/axios';
 import styles from './Login.module.css';
 
@@ -37,6 +37,7 @@ export default function Login() {
       }
 
       const { password: _password, ...user } = users[0];
+      void _password;
       dispatch({ type: 'LOGIN_SUCCESS', payload: user });
     } catch {
       dispatch({ type: 'LOGIN_FAILURE', payload: 'Erreur serveur' });

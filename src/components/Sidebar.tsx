@@ -1,5 +1,4 @@
-import { NavLink } from 'react-router-dom';
-import styles from './Sidebar.module.css';
+﻿import styles from './Sidebar.module.css';
 
 interface Project {
   id: string;
@@ -21,27 +20,16 @@ export default function Sidebar({ projects, isOpen, onRename, onDelete }: Sideba
       <ul className={styles.list}>
         {projects.map((p) => (
           <li key={p.id} className={styles.row}>
-            <NavLink
-              to={`/projects/${p.id}`}
-              className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}
-            >
+            <div className={styles.item}>
               <span className={styles.dot} style={{ background: p.color }} />
               {p.name}
-            </NavLink>
+            </div>
             <div className={styles.actions}>
               {onRename && (
-                <button className={styles.actionBtn} onClick={() => onRename(p)} title="Renommer">
-                  R
-                </button>
+                <button className={styles.actionBtn} onClick={() => onRename(p)} title="Renommer">R</button>
               )}
               {onDelete && (
-                <button
-                  className={styles.actionBtn}
-                  onClick={() => onDelete(p.id)}
-                  title="Supprimer"
-                >
-                  X
-                </button>
+                <button className={styles.actionBtn} onClick={() => onDelete(p.id)} title="Supprimer">X</button>
               )}
             </div>
           </li>

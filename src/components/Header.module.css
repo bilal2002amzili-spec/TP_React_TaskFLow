@@ -33,6 +33,17 @@
   margin: 0;
 }
 
+.avatar {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
 .right {
   display: flex;
   align-items: center;

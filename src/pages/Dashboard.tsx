@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useAuth } from '../features/auth/AuthContext';
+import { useAuth } from '../features/auth/useAuth';
 import api from '../api/axios';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
